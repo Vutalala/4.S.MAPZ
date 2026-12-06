@@ -1,0 +1,50 @@
+
+#include <iostream>
+#include <stack>
+#include <string>
+
+using namespace std;
+
+bool isValid(string s) {
+    stack<char> brackets;
+
+    for (char c : s) {
+        // Якщо дужка відкрита — додаємо її у стек
+        if (c == '(' || c == '{' || c == '[') {
+            brackets.push(c);
+        }
+        else {
+            // Якщо немає відкритої дужки — рядок неправильний
+            if (brackets.empty()) {
+                return false;
+            }
+
+            char top = brackets.top();
+            brackets.pop();
+
+            // Перевіряємо відповідність дужок
+            if (c == ')' && top != '(') return false;
+            if (c == '}' && top != '{') return false;
+            if (c == ']' && top != '[') return false;
+        }
+    }
+
+    // Усі відкриті дужки повинні бути закриті
+    return brackets.empty();
+}
+
+int main() {
+    string s;
+
+    cout << "Enter parentheses: ";
+    cin >> s;
+
+    if (isValid(s)) {
+        cout << "Output: true" << endl;
+    }
+    else {
+        cout << "Output: false" << endl;
+    }
+
+    return 0;
+}
